@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 
+import '../../../core/components/pressable_scale.dart';
 import '../../../core/theme/app_colors.dart';
 import '../models/home_service_item.dart';
 
@@ -66,9 +67,9 @@ class _ServiceItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return PressableScale(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(20),
+      scale: 0.95,
       child: Column(
         children: [
           Container(

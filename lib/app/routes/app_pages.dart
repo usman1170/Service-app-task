@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../core/transitions/fade_scale_transition.dart';
 import '../modules/category_service/bindings/category_service_binding.dart';
 import '../modules/category_service/views/category_service_view.dart';
 import '../modules/home/bindings/home_binding.dart';
@@ -21,21 +22,29 @@ class AppPages {
       name: _Paths.HOME,
       page: () => const HomeView(),
       binding: HomeBinding(),
+      transition: Transition.fadeIn,
+      transitionDuration: const Duration(milliseconds: 260),
     ),
     GetPage(
       name: _Paths.CATEGORY_SERVICE,
       page: () => const CategoryServiceView(),
       binding: CategoryServiceBinding(),
+      customTransition: FadeScaleTransition(),
+      transitionDuration: const Duration(milliseconds: 320),
     ),
     GetPage(
       name: _Paths.TABS,
       page: () => const TabsView(),
       binding: TabsBinding(),
+      transition: Transition.fadeIn,
+      transitionDuration: const Duration(milliseconds: 260),
     ),
     GetPage(
       name: _Paths.PROFILE_DETAILS,
       page: () => const ProfileDetailsView(),
       binding: ProfileDetailsBinding(),
+      customTransition: FadeScaleTransition(),
+      transitionDuration: const Duration(milliseconds: 320),
     ),
   ];
 }

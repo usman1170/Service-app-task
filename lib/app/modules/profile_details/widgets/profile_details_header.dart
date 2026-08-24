@@ -8,9 +8,14 @@ import '../../../core/theme/app_colors.dart';
 import '../models/provider_profile_data.dart';
 
 class ProfileDetailsHeader extends StatelessWidget {
-  const ProfileDetailsHeader({required this.profile, super.key});
+  const ProfileDetailsHeader({
+    required this.profile,
+    required this.heroTag,
+    super.key,
+  });
 
   final ProviderProfileData profile;
+  final String heroTag;
 
   @override
   Widget build(BuildContext context) {
@@ -94,12 +99,15 @@ class ProfileDetailsHeader extends StatelessWidget {
           left: 0,
           right: 0,
           child: Center(
-            child: ClipOval(
-              child: Image.asset(
-                profile.avatarPath,
-                width: 96,
-                height: 96,
-                fit: BoxFit.cover,
+            child: Hero(
+              tag: heroTag,
+              child: ClipOval(
+                child: Image.asset(
+                  profile.avatarPath,
+                  width: 96,
+                  height: 96,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
           ),

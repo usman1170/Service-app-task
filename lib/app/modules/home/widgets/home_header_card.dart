@@ -116,24 +116,38 @@ class HomeHeaderCard extends StatelessWidget {
                     ),
                   ),
                   const Gap(20),
-                  TextField(
-                    controller: searchController,
-                    onChanged: onSearchChanged,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: AppColors.textPrimaryBlack,
-                      fontSize: 18,
-                    ),
-                    decoration: const InputDecoration().copyWith(
-                      hintText: 'Search services, providers..',
-                      hintStyle: Theme.of(context).textTheme.bodyMedium
-                          ?.copyWith(color: AppColors.searchHint, fontSize: 16),
-
-                      prefixIcon: Padding(
-                        padding: const EdgeInsets.only(left: 18, right: 14),
-                        child: SvgPicture.asset(
-                          Assets.svgs.search,
-                          width: 18,
-                          height: 18,
+                  SizedBox(
+                    height: 46,
+                    child: TextField(
+                      controller: searchController,
+                      onChanged: onSearchChanged,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        color: AppColors.textPrimaryBlack,
+                        fontSize: 18,
+                      ),
+                      textAlignVertical: TextAlignVertical.center,
+                      decoration: const InputDecoration().copyWith(
+                        hintText: 'Search services, providers..',
+                        hintStyle: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(
+                              color: AppColors.searchHint,
+                              fontSize: 16,
+                            ),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 0,
+                        ),
+                        prefixIconConstraints: const BoxConstraints(
+                          minWidth: 50,
+                          minHeight: 18,
+                        ),
+                        prefixIcon: Padding(
+                          padding: const EdgeInsets.only(left: 18, right: 12),
+                          child: SvgPicture.asset(
+                            Assets.svgs.search,
+                            width: 18,
+                            height: 18,
+                          ),
                         ),
                       ),
                     ),

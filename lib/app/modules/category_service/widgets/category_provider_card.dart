@@ -3,18 +3,25 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../gen/assets.gen.dart';
+import '../../../core/components/pressable_scale.dart';
 import '../../../core/theme/app_colors.dart';
 import '../models/category_provider_item.dart';
 
 class CategoryProviderCard extends StatelessWidget {
-  const CategoryProviderCard({required this.item, this.onTap, super.key});
+  const CategoryProviderCard({
+    required this.item,
+    this.heroTag,
+    this.onTap,
+    super.key,
+  });
 
   final CategoryProviderItem item;
+  final String? heroTag;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return PressableScale(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
@@ -32,13 +39,16 @@ class CategoryProviderCard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Image.asset(
-                item.imagePath,
-                width: 90,
-                height: 90,
-                fit: BoxFit.cover,
+            Hero(
+              tag: heroTag ?? 'provider-avatar-${item.name}',
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Image.asset(
+                  item.imagePath,
+                  width: 90,
+                  height: 90,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
             const Gap(20),

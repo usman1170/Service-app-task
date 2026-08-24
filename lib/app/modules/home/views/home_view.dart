@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:gap/gap.dart';
 
+import '../../../core/components/fade_slide_in.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/home_header_card.dart';
 import '../widgets/home_section_header.dart';
@@ -18,9 +19,11 @@ class HomeView extends GetView<HomeController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            HomeHeaderCard(
-              searchController: controller.searchController,
-              onSearchChanged: controller.onSearchChanged,
+            FadeSlideIn(
+              child: HomeHeaderCard(
+                searchController: controller.searchController,
+                onSearchChanged: controller.onSearchChanged,
+              ),
             ),
             const Gap(16),
             Padding(
@@ -28,22 +31,35 @@ class HomeView extends GetView<HomeController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const HomeSectionHeader(title: 'Services'),
+                  const FadeSlideIn(
+                    delay: Duration(milliseconds: 80),
+                    child: HomeSectionHeader(title: 'Services'),
+                  ),
                   const Gap(14),
-                  HomeServiceGrid(
-                    items: controller.services,
-                    onItemTap: controller.openCategoryService,
+                  FadeSlideIn(
+                    delay: const Duration(milliseconds: 140),
+                    child: HomeServiceGrid(
+                      items: controller.services,
+                      onItemTap: controller.openCategoryService,
+                    ),
                   ),
                   const Gap(16),
-                  const HomeSectionHeader(title: 'Top providers'),
+                  const FadeSlideIn(
+                    delay: Duration(milliseconds: 200),
+                    child: HomeSectionHeader(title: 'Top providers'),
+                  ),
                   const Gap(12),
-                  ...controller.topProviders.map(
-                    (provider) => Padding(
-                      padding: const EdgeInsets.only(bottom: 14),
-                      child: TopProviderCard(
-                        item: provider,
-                        onTap: () =>
-                            controller.openProfileDetails(provider.name),
+                  ...controller.topProviders.asMap().entries.map(
+                    (entry) => FadeSlideIn(
+                      delay: Duration(milliseconds: 240 + (entry.key * 60)),
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 14),
+                        child: TopProviderCard(
+                          item: entry.value,
+                          heroTag: 'provider-avatar-${entry.value.name}',
+                          onTap: () =>
+                              controller.openProfileDetails(entry.value.name),
+                        ),
                       ),
                     ),
                   ),

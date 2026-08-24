@@ -5,6 +5,8 @@ import 'package:get/get.dart';
 
 import '../../../../gen/assets.gen.dart';
 import '../../../core/components/custom_app_bar.dart';
+import '../../../core/components/fade_slide_in.dart';
+import '../../../core/components/pressable_scale.dart';
 import '../../../core/theme/app_colors.dart';
 import '../controllers/category_service_controller.dart';
 import '../widgets/category_provider_card.dart';
@@ -28,49 +30,58 @@ class CategoryServiceView extends GetView<CategoryServiceController> {
                     padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
                     child: Column(
                       children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: TextField(
-                                controller: controller.searchController,
-                                onChanged: controller.onSearchChanged,
-                                decoration: InputDecoration(
-                                  hintText: 'Search providers',
-                                  hintStyle: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.copyWith(color: AppColors.searchHint),
-                                  prefixIcon: Padding(
-                                    padding: const EdgeInsets.only(
-                                      left: 18,
-                                      right: 14,
+                        FadeSlideIn(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: TextField(
+                                  controller: controller.searchController,
+                                  onChanged: controller.onSearchChanged,
+                                  decoration: InputDecoration(
+                                    hintText: 'Search providers',
+                                    hintStyle: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(color: AppColors.searchHint),
+                                    prefixIcon: Padding(
+                                      padding: const EdgeInsets.only(
+                                        left: 18,
+                                        right: 14,
+                                      ),
+                                      child: SvgPicture.asset(
+                                        Assets.svgs.search,
+                                        width: 18,
+                                        height: 18,
+                                      ),
                                     ),
-                                    child: SvgPicture.asset(
-                                      Assets.svgs.search,
-                                      width: 22,
-                                      height: 22,
+                                    prefixIconConstraints: const BoxConstraints(
+                                      minWidth: 56,
+                                      minHeight: 18,
                                     ),
-                                  ),
-                                  prefixIconConstraints: const BoxConstraints(
-                                    minWidth: 56,
-                                    minHeight: 24,
                                   ),
                                 ),
                               ),
-                            ),
-                            const Gap(12),
-                            _FilterButton(),
-                          ],
+                              const Gap(12),
+                              const _FilterButton(),
+                            ],
+                          ),
                         ),
                         const Gap(20),
-                        ...controller.providers.map(
-                          (item) => Padding(
-                            padding: const EdgeInsets.only(bottom: 14),
-                            child: CategoryProviderCard(
-                              item: item,
-                              onTap: () =>
-                                  controller.openProfileDetails(item.name),
+                        ...controller.providers.asMap().entries.map(
+                          (entry) => FadeSlideIn(
+                            delay: Duration(
+                              milliseconds: 90 + (entry.key * 55),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.only(bottom: 14),
+                              child: CategoryProviderCard(
+                                item: entry.value,
+                                heroTag: 'provider-avatar-${entry.value.name}',
+                                onTap: () => controller.openProfileDetails(
+                                  entry.value.name,
+                                ),
+                              ),
                             ),
                           ),
                         ),
@@ -88,9 +99,11 @@ class CategoryServiceView extends GetView<CategoryServiceController> {
 }
 
 class _FilterButton extends StatelessWidget {
+  const _FilterButton();
+
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return PressableScale(
       onTap: () {},
       child: Container(
         width: 64,
